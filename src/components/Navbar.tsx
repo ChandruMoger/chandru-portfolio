@@ -82,86 +82,86 @@ export default function Navbar({ activeSection, theme, onToggleTheme }: NavbarPr
   return (
     <header className="dock-header">
       <div className="container">
-        <div ref={dockRef} className="dock-anchor" onMouseLeave={handleLeaveHover}>
-          <nav className="dock-shell" aria-label="Primary navigation">
-            <a href="#top" className="dock-brand" onClick={handleNavClick}>
-              <span className="dock-avatar">
-                <img
-                  src={profilePhoto}
-                  alt={profile.name}
-                  width={32}
-                  height={32}
-                  className="dock-avatar-img"
-                />
-              </span>
-              <span>{profile.name}</span>
-            </a>
+          <div ref={dockRef} className="dock-anchor" onMouseLeave={handleLeaveHover}>
+            <nav className="dock-shell" aria-label="Primary navigation">
+              <a href="#top" className="dock-brand" onClick={handleNavClick}>
+                <span className="dock-avatar">
+                  <img
+                    src={profilePhoto}
+                    alt={profile.name}
+                    width={32}
+                    height={32}
+                    className="dock-avatar-img"
+                  />
+                </span>
+                <span>{profile.name}</span>
+              </a>
 
-            <ul className="dock-links">
-              {navItems.map((item) => (
-                <li key={item.id}>
-                  <a
-                    href={`#${item.id}`}
-                    className={`dock-link${activeSection === item.id ? ' is-active' : ''}`}
-                    aria-current={activeSection === item.id ? 'location' : undefined}
-                  >
-                    {item.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-
-            <div className="dock-actions">
-              <button
-                type="button"
-                className="icon-pill-btn"
-                onClick={onToggleTheme}
-                aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-                title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-              >
-                {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
-              </button>
-
-              <button
-                type="button"
-                className="icon-pill-btn mobile-menu-toggle"
-                onMouseEnter={handleOpenHover}
-                onFocus={handleOpenHover}
-                onClick={() => setMobileOpen((prev) => !prev)}
-                aria-expanded={mobileOpen}
-                aria-controls="mobile-dock-drawer"
-                aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              >
-                {mobileOpen ? <X size={17} /> : <Menu size={17} />}
-              </button>
-            </div>
-          </nav>
-
-          {mobileOpen && (
-            <div
-              id="mobile-dock-drawer"
-              className="mobile-dock-drawer"
-              role="menu"
-              onMouseEnter={handleOpenHover}
-            >
-              <ul className="mobile-dock-list">
+              <ul className="dock-links">
                 {navItems.map((item) => (
-                  <li key={item.id} role="none">
+                  <li key={item.id}>
                     <a
                       href={`#${item.id}`}
-                      role="menuitem"
-                      className={`mobile-dock-link${activeSection === item.id ? ' is-active' : ''}`}
-                      onClick={handleNavClick}
+                      className={`dock-link${activeSection === item.id ? ' is-active' : ''}`}
+                      aria-current={activeSection === item.id ? 'location' : undefined}
                     >
                       {item.label}
                     </a>
                   </li>
                 ))}
               </ul>
-            </div>
+
+              <div className="dock-actions">
+                <button
+                  type="button"
+                  className="icon-pill-btn"
+                  onClick={onToggleTheme}
+                  aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+                  title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+                >
+                  {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
+                </button>
+
+                <button
+                  type="button"
+                  className="icon-pill-btn mobile-menu-toggle"
+                  onMouseEnter={handleOpenHover}
+                  onFocus={handleOpenHover}
+                  onClick={() => setMobileOpen((prev) => !prev)}
+                  aria-expanded={mobileOpen}
+                  aria-controls="mobile-dock-drawer"
+                  aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+                >
+                  {mobileOpen ? <X size={17} /> : <Menu size={17} />}
+                </button>
+              </div>
+            </nav>
+
+            {mobileOpen && (
+                <div
+                  id="mobile-dock-drawer"
+                  className="mobile-dock-drawer"
+                  role="menu"
+                  onMouseEnter={handleOpenHover}
+                >
+                  <ul className="mobile-dock-list">
+                    {navItems.map((item) => (
+                      <li key={item.id} role="none">
+                        <a
+                          href={`#${item.id}`}
+                          role="menuitem"
+                          className={`mobile-dock-link${activeSection === item.id ? ' is-active' : ''}`}
+                          onClick={handleNavClick}
+                        >
+                          {item.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
           )}
-        </div>
+              </div>
       </div>
-    </header>
-  );
+        </header>
+        );
 }
