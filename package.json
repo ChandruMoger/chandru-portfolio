@@ -8,8 +8,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "typecheck": "tsc -b",
-    "lint": "oxlint",
-    "deploy": "GITHUB_PAGES=true npm run build && gh-pages -d dist --dotfiles"
+    "lint": "oxlint"
   },
   "dependencies": {
     "lucide-react": "^1.91.0",
