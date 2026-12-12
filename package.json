@@ -9,7 +9,6 @@
     "build": "tsc -b && vite build",
     "typecheck": "tsc -b",
     "lint": "oxlint",
-    "preview": "vite preview",
     "deploy": "npm run build && gh-pages -d dist --dotfiles"
   },
   "dependencies": {

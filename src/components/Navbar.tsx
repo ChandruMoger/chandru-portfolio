@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Menu, Moon, Sun, X } from 'lucide-react';
 import profilePhoto from '../assets/profile.jpg';
 import { profile } from '../data/resumeData';
-import type { DesignStyle, SectionId, Theme } from '../types/portfolio';
+import type { SectionId, Theme } from '../types/portfolio';
 
 interface NavItem {
   id: SectionId;
@@ -20,18 +20,10 @@ const navItems: NavItem[] = [
 interface NavbarProps {
   activeSection: SectionId | '';
   theme: Theme;
-  designStyle: DesignStyle;
   onToggleTheme: () => void;
-  onChangeStyle: (style: DesignStyle) => void;
 }
 
-export default function Navbar({
-  activeSection,
-  theme,
-  designStyle,
-  onToggleTheme,
-  onChangeStyle,
-}: NavbarProps) {
+export default function Navbar({ activeSection, theme, onToggleTheme }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const handleNavClick = () => {
@@ -70,25 +62,6 @@ export default function Navbar({
           </ul>
 
           <div className="dock-actions">
-            <div className="style-switch" role="group" aria-label="Switch portfolio layout style">
-              <button
-                type="button"
-                className={`style-switch-btn${designStyle === 'bento' ? ' is-active' : ''}`}
-                onClick={() => onChangeStyle('bento')}
-                aria-pressed={designStyle === 'bento'}
-              >
-                Bento
-              </button>
-              <button
-                type="button"
-                className={`style-switch-btn${designStyle === 'studio' ? ' is-active' : ''}`}
-                onClick={() => onChangeStyle('studio')}
-                aria-pressed={designStyle === 'studio'}
-              >
-                Studio
-              </button>
-            </div>
-
             <button
               type="button"
               className="icon-pill-btn"

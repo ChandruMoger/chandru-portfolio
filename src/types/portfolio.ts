@@ -1,7 +1,5 @@
 export type Theme = 'light' | 'dark';
 
-export type DesignStyle = 'bento' | 'studio';
-
 export type SectionId = 'about' | 'skills' | 'experience' | 'projects' | 'contact';
 
 export type SkillCategoryId = 'frontend' | 'mobile' | 'backend' | 'state-ui' | 'cloud-tools';
