@@ -9,7 +9,7 @@
     "build": "tsc -b && vite build",
     "typecheck": "tsc -b",
     "lint": "oxlint",
-    "deploy": "npm run build && gh-pages -d dist --dotfiles"
+    "deploy": "GITHUB_PAGES=true npm run build && gh-pages -d dist --dotfiles"
   },
   "dependencies": {
     "lucide-react": "^1.91.0",
