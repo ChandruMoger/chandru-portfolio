@@ -1,250 +1,300 @@
+import type { MouseEvent } from 'react';
+import { useEffect, useState } from 'react';
 import {
-  ArrowRight,
-  Award,
-  Briefcase,
-  Cpu,
-  ExternalLink,
-  GraduationCap,
-  Mail,
-  Phone,
-} from 'lucide-react';
+  AnimatePresence,
+  motion,
+  useMotionTemplate,
+  useMotionValue,
+  useSpring,
+  useTransform,
+} from 'framer-motion';
+import { ArrowDownRight, ArrowUpRight, Mail, Phone } from 'lucide-react';
 import profilePhoto from '../assets/profile.jpg';
-import { profile, recognitionAndEducation } from '../data/resumeData';
+import { profile } from '../data/resumeData';
+import { MONO_EASE } from '../lib/motion';
+import { RevealLine } from './MotionPrimitives';
 
-const featuredStack = [
+const CYCLING_WORDS = ['scalable', 'resilient', 'thoughtful'] as const;
+
+const MARQUEE_STACK = [
   'ReactJS',
   'NextJS',
-  'Node.js',
-  'Flutter',
-  'Angular',
   'TypeScript',
+  'Flutter',
+  'Node.js',
   'PostgreSQL',
-  'MongoDB',
   'StencilJS',
+  'Angular',
+  'React Native',
   'AWS',
   'Dynatrace',
+  'REST APIs',
 ];
 
-const slateTile =
-  'relative flex min-w-0 flex-col gap-3.5 overflow-hidden rounded-[1.45rem] border border-zinc-200/90 bg-gradient-to-b from-white to-zinc-50/70 p-5.5 shadow-[0_1px_2px_rgba(9,9,11,0.04),0_12px_28px_-16px_rgba(9,9,11,0.1)] backdrop-blur-md transition-all duration-200 hover:border-zinc-400/75 hover:shadow-[0_16px_34px_-16px_rgba(9,9,11,0.16)] motion-safe:hover:-translate-y-0.5 dark:border-white/10 dark:from-zinc-900/90 dark:to-zinc-950/90 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_16px_38px_-18px_rgba(0,0,0,0.8)] dark:hover:border-white/25';
-
-const iconBadge =
-  'inline-grid size-9.5 place-items-center rounded-xl border border-zinc-200/90 bg-gradient-to-b from-white to-zinc-100 text-zinc-900 shadow-2xs dark:border-white/12 dark:from-zinc-800 dark:to-zinc-900 dark:text-zinc-100';
-
 export default function Hero() {
-  const starAward = recognitionAndEducation.awards[0];
-  const onshoreAward = recognitionAndEducation.awards[1];
+  const [wordIndex, setWordIndex] = useState(0);
+
+  useEffect(() => {
+    const intervalId = window.setInterval(() => {
+      setWordIndex((prev) => (prev + 1) % CYCLING_WORDS.length);
+    }, 3200);
+    return () => window.clearInterval(intervalId);
+  }, []);
+
+  // 3D Magnetic Tilt & Specular Glare for Portrait Card
+  const rawX = useMotionValue(0.5);
+  const rawY = useMotionValue(0.5);
+  const springX = useSpring(rawX, { stiffness: 180, damping: 22 });
+  const springY = useSpring(rawY, { stiffness: 180, damping: 22 });
+
+  const rotateX = useTransform(springY, [0, 1], [6, -6]);
+  const rotateY = useTransform(springX, [0, 1], [-6, 6]);
+  const glareX = useTransform(springX, [0, 1], ['0%', '100%']);
+  const glareY = useTransform(springY, [0, 1], ['0%', '100%']);
+  const glareBg = useMotionTemplate`radial-gradient(280px circle at ${glareX} ${glareY}, rgba(255,255,255,0.34), transparent 70%)`;
+
+  const handlePortraitMove = (event: MouseEvent<HTMLDivElement>) => {
+    const rect = event.currentTarget.getBoundingClientRect();
+    rawX.set((event.clientX - rect.left) / rect.width);
+    rawY.set((event.clientY - rect.top) / rect.height);
+  };
+
+  const handlePortraitLeave = () => {
+    rawX.set(0.5);
+    rawY.set(0.5);
+  };
 
   return (
-    <section id="top" className="pt-6 pb-8 md:pb-10">
-      <div className="mx-auto w-[min(100%-1.75rem,76rem)]">
-        <div className="grid grid-cols-12 gap-4">
-          {/* Primary Identity Bento Tile */}
-          <article
-            className={`${slateTile} col-span-12 justify-between gap-5 p-6 sm:p-8 lg:col-span-8 lg:row-span-2`}
-          >
-            <div
-              className="pointer-events-none absolute -top-24 -right-24 size-64 rounded-full bg-gradient-to-br from-zinc-300/25 via-slate-200/15 to-transparent blur-3xl dark:from-white/10 dark:via-zinc-500/8 dark:to-transparent"
-              aria-hidden="true"
-            />
+    <section id="top" className="relative overflow-x-clip pt-12 pb-10 md:pt-18 md:pb-16">
+      {/* Architectural Monochrome Dot Grid Backdrop */}
+      <div
+        aria-hidden="true"
+        className="bg-mono-dots pointer-events-none absolute inset-x-0 top-0 -z-10 h-[36rem] [mask-image:radial-gradient(ellipse_75%_65%_at_50%_20%,black_25%,transparent_100%)]"
+      />
 
-            <div className="relative flex flex-wrap items-center gap-5 sm:gap-6">
-              <div className="relative aspect-[4/5] w-25 shrink-0 rounded-[1.2rem] bg-gradient-to-br from-zinc-300 via-zinc-500 to-zinc-900 p-[2px] shadow-[0_10px_26px_-12px_rgba(9,9,11,0.35)] dark:from-zinc-300 dark:via-zinc-600 dark:to-zinc-800">
+      <div className="mx-auto w-[min(100%-1.5rem,72rem)]">
+        <div className="grid grid-cols-12 items-center gap-10 lg:gap-14">
+          {/* Left Kinetic Editorial Typography */}
+          <div className="col-span-12 flex flex-col gap-6 lg:col-span-7">
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, ease: MONO_EASE }}
+              className="inline-flex items-center gap-2.5 self-start rounded-full border border-zinc-200 bg-white/90 px-3.5 py-1.5 font-mono text-xs font-medium text-zinc-700 shadow-2xs backdrop-blur-sm dark:border-zinc-800 dark:bg-zinc-900/90 dark:text-zinc-300"
+            >
+              <span className="relative flex size-2" aria-hidden="true">
+                <span className="absolute inline-flex size-full rounded-full bg-zinc-950 opacity-50 motion-safe:animate-ping dark:bg-zinc-100" />
+                <span className="relative inline-flex size-2 rounded-full bg-zinc-950 dark:bg-zinc-100" />
+              </span>
+              <span>
+                {profile.role} · {profile.currentCompany}
+              </span>
+            </motion.div>
+
+            <h1 className="m-0 font-display text-[clamp(2.65rem,1.65rem+3.6vw,4.85rem)] leading-[1.02] font-bold tracking-[-0.04em] text-zinc-950 dark:text-zinc-50">
+              <RevealLine delay={0.06}>{profile.name}</RevealLine>
+              <span className="mt-2.5 block text-[clamp(1.8rem,1.15rem+2.15vw,3.1rem)] leading-[1.12] font-medium tracking-[-0.03em] text-zinc-500 dark:text-zinc-400">
+                <RevealLine delay={0.14}>
+                  <span className="inline-flex flex-wrap items-baseline gap-x-2.5">
+                    <span>Engineering</span>
+                    <span className="relative inline-flex h-[1.18em] items-baseline overflow-hidden align-bottom">
+                      <AnimatePresence mode="wait" initial={false}>
+                        <motion.span
+                          key={CYCLING_WORDS[wordIndex]}
+                          initial={{ y: '100%', opacity: 0 }}
+                          animate={{ y: '0%', opacity: 1 }}
+                          exit={{ y: '-100%', opacity: 0 }}
+                          transition={{ duration: 0.42, ease: MONO_EASE }}
+                          className="inline-block font-serif font-normal italic text-zinc-950 underline decoration-zinc-300 decoration-1 underline-offset-8 dark:text-zinc-50 dark:decoration-zinc-700"
+                        >
+                          {CYCLING_WORDS[wordIndex]}
+                        </motion.span>
+                      </AnimatePresence>
+                    </span>
+                  </span>
+                </RevealLine>
+                <RevealLine delay={0.22}>web &amp; mobile systems.</RevealLine>
+              </span>
+            </h1>
+
+            <motion.p
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.28, ease: MONO_EASE }}
+              className="m-0 max-w-xl text-base leading-relaxed text-zinc-600 sm:text-[1.05rem] dark:text-zinc-400"
+            >
+              {profile.subheadline}
+            </motion.p>
+
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.34, ease: MONO_EASE }}
+              className="flex flex-wrap items-center gap-3 pt-1"
+            >
+              <motion.a
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.98 }}
+                href="#projects"
+                className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-zinc-950 px-6.5 py-3.5 text-sm font-semibold text-white shadow-[0_14px_32px_-12px_rgba(9,9,11,0.5)] transition-colors hover:bg-zinc-800 dark:bg-zinc-50 dark:text-zinc-950 dark:hover:bg-zinc-200"
+              >
+                <span
+                  aria-hidden="true"
+                  className="animate-mono-beam pointer-events-none absolute inset-y-0 left-0 w-1/2 -skew-x-24 bg-gradient-to-r from-transparent via-white/20 to-transparent dark:via-zinc-950/15"
+                />
+                <span className="relative">Explore Selected Work</span>
+                <ArrowUpRight
+                  size={16}
+                  aria-hidden="true"
+                  className="relative transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                />
+              </motion.a>
+              <motion.a
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.98 }}
+                href="#contact"
+                className="group inline-flex items-center gap-2 rounded-full border border-zinc-300 bg-white px-6.5 py-3.5 text-sm font-semibold text-zinc-950 transition-colors hover:border-zinc-950 hover:bg-zinc-50 dark:border-zinc-800 dark:bg-[#111113] dark:text-zinc-100 dark:hover:border-zinc-300 dark:hover:bg-zinc-900"
+              >
+                <span>Get in Touch</span>
+                <ArrowDownRight
+                  size={15}
+                  aria-hidden="true"
+                  className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:translate-y-0.5"
+                />
+              </motion.a>
+            </motion.div>
+
+            {/* Clean Architectural Metrics Strip */}
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.42, ease: MONO_EASE }}
+              className="mt-3 grid grid-cols-3 gap-4 border-t border-zinc-200 pt-6 dark:border-zinc-800"
+            >
+              <div>
+                <div className="font-display text-2xl font-bold tracking-tight text-zinc-950 sm:text-3xl dark:text-zinc-50">
+                  {profile.yearsExperience}
+                </div>
+                <div className="mt-0.5 font-mono text-[0.72rem] text-zinc-500 dark:text-zinc-400">
+                  Years Experience
+                </div>
+              </div>
+              <div>
+                <div className="font-display text-2xl font-bold tracking-tight text-zinc-950 sm:text-3xl dark:text-zinc-50">
+                  05
+                </div>
+                <div className="mt-0.5 font-mono text-[0.72rem] text-zinc-500 dark:text-zinc-400">
+                  Enterprise Systems
+                </div>
+              </div>
+              <div>
+                <div className="font-display text-2xl font-bold tracking-tight text-zinc-950 sm:text-3xl dark:text-zinc-50">
+                  STAR ’21
+                </div>
+                <div className="mt-0.5 font-mono text-[0.72rem] text-zinc-500 dark:text-zinc-400">
+                  Performer · BT UK
+                </div>
+              </div>
+            </motion.div>
+          </div>
+
+          {/* Right 3D Interactive Monochrome Studio Portrait */}
+          <motion.div
+            initial={{ opacity: 0, y: 26, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.72, delay: 0.14, ease: MONO_EASE }}
+            className="col-span-12 [perspective:1100px] lg:col-span-5"
+          >
+            <motion.div
+              onMouseMove={handlePortraitMove}
+              onMouseLeave={handlePortraitLeave}
+              style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }}
+              className="group relative mx-auto max-w-sm rounded-[2rem] border border-zinc-200 bg-white p-3 shadow-[0_28px_70px_-28px_rgba(9,9,11,0.2)] transition-shadow duration-500 hover:shadow-[0_34px_80px_-24px_rgba(9,9,11,0.28)] dark:border-zinc-800 dark:bg-[#111113] dark:shadow-[0_30px_70px_-24px_rgba(0,0,0,0.9)]"
+            >
+              {/* Cool Silver Monochrome Studio Backdrop + mix-blend-multiply */}
+              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[1.45rem] bg-gradient-to-b from-zinc-100 via-zinc-200/90 to-zinc-300/90">
                 <img
                   src={profilePhoto}
                   alt={`${profile.name} — ${profile.role}`}
                   width={413}
                   height={531}
                   fetchPriority="high"
-                  className="size-full rounded-[1.06rem] bg-white object-cover object-[50%_15%]"
+                  className="size-full object-cover object-[50%_14%] grayscale-[90%] contrast-[1.08] transition-all duration-700 ease-out mix-blend-multiply group-hover:scale-[1.03] group-hover:grayscale-0"
                 />
-                <span
-                  className="absolute -right-1 -bottom-1 size-4 rounded-full border-2 border-white bg-emerald-500 dark:border-zinc-900 dark:bg-emerald-400"
-                  title="Senior Software Engineer @ BT"
-                />
-              </div>
 
-              <div className="flex min-w-0 flex-[1_1_18rem] flex-col gap-3">
-                <div className="inline-flex items-center gap-2 self-start rounded-full border border-zinc-200 bg-zinc-100/80 px-3 py-1.5 font-mono text-xs font-semibold text-zinc-700 dark:border-white/12 dark:bg-white/6 dark:text-zinc-300">
-                  <span className="size-2 rounded-full bg-emerald-500 dark:bg-emerald-400" aria-hidden="true" />
-                  <span>
-                    {profile.role} @ {profile.currentCompany}
-                  </span>
+                {/* Pointer-Reactive Specular Light Glare */}
+                <motion.div
+                  aria-hidden="true"
+                  style={{ background: glareBg }}
+                  className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                />
+
+                {/* Top Corner Index Badge */}
+                <div className="absolute top-3.5 left-3.5 inline-flex items-center gap-1.5 rounded-full bg-zinc-950/80 px-2.5 py-1 font-mono text-[0.65rem] font-medium tracking-wider text-zinc-100 uppercase backdrop-blur-md">
+                  <span className="size-1.5 rounded-full bg-white" aria-hidden="true" />
+                  <span>UK Onshore · BT</span>
                 </div>
 
-                <h1 className="m-0 font-display text-[clamp(2rem,1.35rem+2.4vw,3.35rem)] leading-[1.08] font-bold tracking-tight">
-                  <span className="bg-gradient-to-b from-zinc-950 via-zinc-800 to-zinc-600 bg-clip-text text-transparent dark:from-white dark:via-zinc-100 dark:to-zinc-400">
-                    {profile.name}
-                  </span>
-                  <br />
-                  <span className="text-zinc-500 dark:text-zinc-400">
-                    Full-Stack &amp; Mobile Engineer.
-                  </span>
-                </h1>
+                {/* Soft Bottom Vignette */}
+                <div
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-zinc-950/65 via-zinc-950/20 to-transparent"
+                  aria-hidden="true"
+                />
+
+                {/* Minimal Frosted Caption & Direct Actions */}
+                <div className="absolute inset-x-3.5 bottom-3.5 flex items-center justify-between rounded-2xl border border-white/50 bg-white/92 px-3.5 py-2.5 shadow-sm backdrop-blur-md">
+                  <div>
+                    <div className="font-display text-xs font-bold text-zinc-950">
+                      {profile.name}
+                    </div>
+                    <div className="font-mono text-[0.68rem] text-zinc-600">
+                      Senior Software Engineer
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    <a
+                      href={`mailto:${profile.contact.email}`}
+                      aria-label="Email Chandrashekhar"
+                      className="inline-grid size-7.5 place-items-center rounded-full bg-zinc-100 text-zinc-900 transition-colors hover:bg-zinc-950 hover:text-white"
+                    >
+                      <Mail size={13} />
+                    </a>
+                    <a
+                      href={`tel:${profile.contact.phoneRaw}`}
+                      aria-label="Call Chandrashekhar"
+                      className="inline-grid size-7.5 place-items-center rounded-full bg-zinc-100 text-zinc-900 transition-colors hover:bg-zinc-950 hover:text-white"
+                    >
+                      <Phone size={13} />
+                    </a>
+                  </div>
+                </div>
               </div>
-            </div>
-
-            <p className="relative m-0 max-w-2xl text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
-              {profile.subheadline}
-            </p>
-
-            <div className="relative flex flex-wrap items-center gap-3">
-              <a
-                href="#projects"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-b from-zinc-800 to-zinc-950 px-5.5 py-2.5 text-sm font-semibold text-white shadow-[0_10px_24px_-10px_rgba(9,9,11,0.55)] transition-all hover:from-zinc-700 hover:to-zinc-900 motion-safe:hover:-translate-y-0.5 dark:from-white dark:to-zinc-200 dark:text-zinc-950 dark:shadow-[0_10px_24px_-10px_rgba(255,255,255,0.25)] dark:hover:from-zinc-50 dark:hover:to-zinc-300"
-              >
-                <span>Explore Selected Work</span>
-                <ArrowRight size={16} aria-hidden="true" />
-              </a>
-              <a
-                href="#contact"
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-zinc-300/90 bg-gradient-to-b from-white to-zinc-100 px-5 py-2.5 text-sm font-semibold text-zinc-900 transition-all hover:border-zinc-500 dark:border-white/15 dark:from-zinc-800/80 dark:to-zinc-900/80 dark:text-zinc-100 dark:hover:border-white/35"
-              >
-                <span>Contact Details</span>
-              </a>
-            </div>
-
-            <div className="relative flex flex-wrap gap-x-5 gap-y-2 border-t border-zinc-200/80 pt-4 font-mono text-xs text-zinc-500 dark:border-white/10 dark:text-zinc-400">
-              <a
-                href={`mailto:${profile.contact.email}`}
-                className="inline-flex items-center gap-1.5 transition-colors hover:text-zinc-950 dark:hover:text-white"
-              >
-                <Mail size={14} aria-hidden="true" />
-                <span>{profile.contact.email}</span>
-              </a>
-              <a
-                href={`tel:${profile.contact.phoneRaw}`}
-                className="inline-flex items-center gap-1.5 transition-colors hover:text-zinc-950 dark:hover:text-white"
-              >
-                <Phone size={14} aria-hidden="true" />
-                <span>{profile.contact.phone}</span>
-              </a>
-              <a
-                href={profile.contact.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 transition-colors hover:text-zinc-950 dark:hover:text-white"
-              >
-                <ExternalLink size={14} aria-hidden="true" />
-                <span>LinkedIn</span>
-              </a>
-            </div>
-          </article>
-
-          {/* Experience Big Metric Tile — Brushed Obsidian / Titanium */}
-          <article className="relative col-span-12 flex min-w-0 flex-col justify-between gap-3.5 overflow-hidden rounded-[1.45rem] border border-zinc-800 bg-gradient-to-br from-zinc-950 via-zinc-900 to-slate-800 p-5.5 text-white shadow-[0_14px_34px_-14px_rgba(9,9,11,0.5)] transition-all duration-200 hover:border-zinc-600 motion-safe:hover:-translate-y-0.5 md:col-span-6 lg:col-span-4 dark:border-white/15 dark:from-zinc-800 dark:via-zinc-900 dark:to-black">
-            <div
-              className="pointer-events-none absolute -top-12 -right-12 size-44 rounded-full bg-white/10 blur-2xl"
-              aria-hidden="true"
-            />
-            <span className="relative font-mono text-xs font-semibold tracking-wider text-zinc-400 uppercase">
-              Experience
-            </span>
-            <div className="relative">
-              <div className="bg-gradient-to-b from-white via-zinc-100 to-zinc-400 bg-clip-text font-display text-[clamp(3rem,2.4rem+2vw,4.25rem)] leading-none font-bold tracking-tighter text-transparent">
-                {profile.yearsExperience}
-              </div>
-              <p className="mt-2 mb-0 text-sm text-zinc-300">
-                Years shipping enterprise web, mobile &amp; backend platforms for BT, PwC &amp;
-                Condé Nast.
-              </p>
-            </div>
-          </article>
-
-          {/* Recognition Tile */}
-          <article
-            className={`${slateTile} col-span-12 justify-between bg-gradient-to-br from-white via-zinc-50 to-slate-100/90 md:col-span-6 lg:col-span-4 dark:from-zinc-900 dark:via-zinc-900 dark:to-slate-900/90`}
-          >
-            <div className="flex items-center justify-between gap-3">
-              <span className={iconBadge} aria-hidden="true">
-                <Award size={19} />
-              </span>
-              <span className="inline-flex items-center rounded-full border border-zinc-200 bg-zinc-100 px-2.5 py-0.5 font-mono text-[0.72rem] font-semibold text-zinc-700 dark:border-white/12 dark:bg-white/8 dark:text-zinc-200">
-                {starAward.year}
-              </span>
-            </div>
-            <div>
-              <h2 className="m-0 font-display text-lg leading-snug font-semibold text-zinc-950 dark:text-white">
-                {starAward.title}
-              </h2>
-              <p className="mt-1 mb-0 text-sm text-zinc-600 dark:text-zinc-400">
-                {onshoreAward.title} — travelling onshore to work with BT UK.
-              </p>
-            </div>
-          </article>
-
-          {/* Current Role Spotlight Tile */}
-          <article className={`${slateTile} col-span-12 md:col-span-6 lg:col-span-4`}>
-            <div className="flex items-center justify-between gap-3">
-              <span className={iconBadge} aria-hidden="true">
-                <Briefcase size={18} />
-              </span>
-              <span className="inline-flex items-center rounded-full bg-zinc-900 px-2.5 py-0.5 font-mono text-[0.72rem] font-semibold text-white dark:bg-white dark:text-zinc-950">
-                {profile.currentPeriod}
-              </span>
-            </div>
-            <div>
-              <span className="font-mono text-[0.74rem] font-semibold tracking-wider text-zinc-500 uppercase dark:text-zinc-400">
-                Current Role
-              </span>
-              <h2 className="mt-0.5 mb-0 font-display text-lg leading-snug font-semibold text-zinc-950 dark:text-white">
-                EE · British Telecom
-              </h2>
-              <p className="mt-1 mb-0 text-sm text-zinc-600 dark:text-zinc-400">
-                Building UK’s No. 1 5G/4G &amp; broadband customer journeys across React, Next.js,
-                Flutter, Node.js, and Dynatrace.
-              </p>
-            </div>
-          </article>
-
-          {/* Education Tile */}
-          <article className={`${slateTile} col-span-12 md:col-span-6 lg:col-span-4`}>
-            <div className="flex items-center justify-between gap-3">
-              <span className={iconBadge} aria-hidden="true">
-                <GraduationCap size={18} />
-              </span>
-              <span className="inline-flex items-center rounded-full border border-zinc-200 bg-zinc-100/80 px-2.5 py-0.5 font-mono text-[0.72rem] font-medium text-zinc-600 dark:border-white/10 dark:bg-white/6 dark:text-zinc-300">
-                {recognitionAndEducation.education.period}
-              </span>
-            </div>
-            <div>
-              <span className="font-mono text-[0.74rem] font-semibold tracking-wider text-zinc-500 uppercase dark:text-zinc-400">
-                Education
-              </span>
-              <h2 className="mt-0.5 mb-0 font-display text-lg leading-snug font-semibold text-zinc-950 dark:text-white">
-                {recognitionAndEducation.education.degree}
-              </h2>
-              <p className="mt-1 mb-0 text-sm text-zinc-600 dark:text-zinc-400">
-                {recognitionAndEducation.education.institution}
-              </p>
-            </div>
-          </article>
-
-          {/* Core Stack Pill Tile */}
-          <article className={`${slateTile} col-span-12 lg:col-span-4`}>
-            <div className="flex items-center justify-between gap-3">
-              <span className={iconBadge} aria-hidden="true">
-                <Cpu size={18} />
-              </span>
-              <span className="inline-flex items-center rounded-full border border-zinc-200 bg-zinc-100/80 px-2.5 py-0.5 font-mono text-[0.72rem] font-medium text-zinc-600 dark:border-white/10 dark:bg-white/6 dark:text-zinc-300">
-                Core Stack
-              </span>
-            </div>
-            <ul
-              className="m-0 flex list-none flex-wrap gap-1.5 p-0"
-              aria-label="Core engineering technologies"
-            >
-              {featuredStack.map((tech) => (
-                <li
-                  key={tech}
-                  className="inline-flex items-center rounded-[0.65rem] border border-zinc-200/90 bg-zinc-100/75 px-2.5 py-1 font-mono text-xs text-zinc-800 dark:border-white/10 dark:bg-white/6 dark:text-zinc-200"
-                >
-                  {tech}
-                </li>
-              ))}
-            </ul>
-          </article>
+            </motion.div>
+          </motion.div>
         </div>
+
+        {/* Infinite Monochrome Stack Marquee */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.7, delay: 0.48 }}
+          aria-label="Core engineering technologies"
+          className="relative mt-14 overflow-hidden border-y border-zinc-200/80 py-3.5 [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)] dark:border-zinc-800/80"
+        >
+          <div className="animate-mono-marquee flex w-max items-center gap-8">
+            {[...MARQUEE_STACK, ...MARQUEE_STACK].map((item, idx) => (
+              <div
+                key={`${item}-${idx}`}
+                className="flex shrink-0 items-center gap-8 font-mono text-xs font-medium tracking-widest text-zinc-500 uppercase dark:text-zinc-400"
+              >
+                <span className="transition-colors hover:text-zinc-950 dark:hover:text-zinc-50">
+                  {item}
+                </span>
+                <span className="size-1 rounded-full bg-zinc-300 dark:bg-zinc-700" aria-hidden="true" />
+              </div>
+            ))}
+          </div>
+        </motion.div>
       </div>
     </section>
   );
