@@ -85,7 +85,7 @@ export default function ProjectsSection() {
           </div>
         </div>
 
-        <div className="grid grid-cols-12 items-start gap-4">
+        <div className="grid grid-cols-12 items-stretch gap-4">
           {visibleProjects.map((project, index) => {
             const isCurrent = Boolean(project.current);
             const isExpanded = expandedProjectId === project.id;
@@ -95,7 +95,7 @@ export default function ProjectsSection() {
             return (
               <article
                 key={project.id}
-                className={`relative flex min-w-0 flex-col justify-between gap-4 overflow-hidden rounded-[1.45rem] border p-5.5 shadow-[0_1px_2px_rgba(9,9,11,0.04),0_12px_28px_-16px_rgba(9,9,11,0.1)] backdrop-blur-md transition-all duration-200 hover:shadow-[0_16px_34px_-16px_rgba(9,9,11,0.16)] motion-safe:hover:-translate-y-0.5 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_16px_38px_-18px_rgba(0,0,0,0.8)] ${spanClass} ${
+                className={`relative flex h-full min-w-0 flex-col gap-4 overflow-hidden rounded-[1.45rem] border p-5.5 shadow-[0_1px_2px_rgba(9,9,11,0.04),0_12px_28px_-16px_rgba(9,9,11,0.1)] backdrop-blur-md transition-all duration-200 hover:shadow-[0_16px_34px_-16px_rgba(9,9,11,0.16)] motion-safe:hover:-translate-y-0.5 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_16px_38px_-18px_rgba(0,0,0,0.8)] ${spanClass} ${
                   isExpanded
                     ? 'border-zinc-500 dark:border-white/35'
                     : isCurrent
@@ -153,7 +153,7 @@ export default function ProjectsSection() {
                   {project.impact}
                 </p>
 
-                <div className="flex flex-col gap-3.5 border-t border-zinc-200/80 pt-3.5 dark:border-white/10">
+                <div className="mt-auto flex flex-col gap-3.5 border-t border-zinc-200/80 pt-3.5 dark:border-white/10">
                   <ul
                     className="m-0 flex list-none flex-wrap gap-1.5 p-0"
                     aria-label={`${project.shortTitle} technical stack`}

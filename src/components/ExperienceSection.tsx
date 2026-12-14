@@ -16,11 +16,11 @@ export default function ExperienceSection() {
           </div>
         </div>
 
-        <div className="grid grid-cols-12 gap-4">
+        <div className="grid grid-cols-12 gap-4 md:auto-rows-fr">
           {employmentHistory.map((item) => (
             <article
               key={item.id}
-              className={`relative col-span-12 flex min-w-0 flex-col justify-between gap-3.5 overflow-hidden rounded-[1.45rem] border p-5.5 shadow-[0_1px_2px_rgba(9,9,11,0.04),0_12px_28px_-16px_rgba(9,9,11,0.1)] backdrop-blur-md transition-all duration-200 hover:shadow-[0_16px_34px_-16px_rgba(9,9,11,0.16)] motion-safe:hover:-translate-y-0.5 md:col-span-6 lg:col-span-4 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_16px_38px_-18px_rgba(0,0,0,0.8)] ${
+              className={`relative col-span-12 flex h-full min-w-0 flex-col gap-3.5 overflow-hidden rounded-[1.45rem] border p-5.5 shadow-[0_1px_2px_rgba(9,9,11,0.04),0_12px_28px_-16px_rgba(9,9,11,0.1)] backdrop-blur-md transition-all duration-200 hover:shadow-[0_16px_34px_-16px_rgba(9,9,11,0.16)] motion-safe:hover:-translate-y-0.5 md:col-span-6 lg:col-span-4 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_16px_38px_-18px_rgba(0,0,0,0.8)] ${
                 item.current
                   ? 'border-zinc-400/90 bg-gradient-to-br from-white via-zinc-50 to-slate-100/90 dark:border-white/25 dark:from-zinc-900 dark:via-zinc-900 dark:to-slate-900'
                   : 'border-zinc-200/90 bg-gradient-to-b from-white to-zinc-50/70 hover:border-zinc-400/75 dark:border-white/10 dark:from-zinc-900/90 dark:to-zinc-950/90 dark:hover:border-white/25'
@@ -71,7 +71,7 @@ export default function ExperienceSection() {
                 {item.summary}
               </p>
 
-              <div className="flex flex-col gap-3 border-t border-zinc-200/80 pt-3.5 dark:border-white/10">
+              <div className="mt-auto flex flex-col gap-3 border-t border-zinc-200/80 pt-3.5 dark:border-white/10">
                 <div className="text-[0.82rem] text-zinc-500 dark:text-zinc-400">
                   Key Deliverables:{' '}
                   <strong className="font-semibold text-zinc-950 dark:text-white">
