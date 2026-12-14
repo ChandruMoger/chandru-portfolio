@@ -198,6 +198,7 @@ export const projects: Project[] = [
     client: 'British Telecom',
     role: 'Senior Software Engineer',
     duration: 'June 2023 – Present',
+    current: true,
     domains: ['react', 'mobile', 'backend'],
     domainLabels: ['Web & Next.js', 'Flutter Mobile', 'Observability'],
     techStack: ['ReactJS', 'NextJS', 'Flutter', 'Node.js', 'Dynatrace'],

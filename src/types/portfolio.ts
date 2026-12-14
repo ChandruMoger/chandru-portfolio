@@ -71,6 +71,7 @@ export interface Project {
   client: string;
   role: string;
   duration: string;
+  current?: boolean;
   domains: ProjectDomain[];
   domainLabels: string[];
   techStack: string[];

@@ -57,7 +57,10 @@ export default function App() {
 
   return (
     <>
-      <a href="#main-content" className="skip-link">
+      <a
+        href="#main-content"
+        className="fixed -top-full left-4 z-100 rounded-full bg-zinc-950 px-4 py-2.5 text-sm font-semibold text-white focus:top-4 dark:bg-white dark:text-zinc-950"
+      >
         Skip to main content
       </a>
       <Navbar
