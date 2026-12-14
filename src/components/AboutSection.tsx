@@ -10,7 +10,7 @@ export default function AboutSection() {
       <div className="mx-auto w-[min(100%-1.75rem,76rem)]">
         <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
           <div>
-            <span className="mb-1 inline-flex items-center font-mono text-xs font-semibold tracking-wider text-zinc-500 uppercase dark:text-zinc-400">
+            <span className="mb-1 inline-flex items-center bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-500 bg-clip-text font-mono text-xs font-semibold tracking-wider text-transparent uppercase dark:from-emerald-300 dark:via-teal-300 dark:to-cyan-300">
               01 / Capabilities
             </span>
             <h2 className="m-0 font-display text-[clamp(1.45rem,1.15rem+1.2vw,2.05rem)] leading-tight font-bold tracking-tight text-zinc-950 dark:text-white">
